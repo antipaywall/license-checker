@@ -1,5 +1,14 @@
 ## Change Log
 
+### @antipaywall/license-checker 1.0.0-rc.0 (preview)
+
+- Require complete license labels in `--onlyAllow`. Use `--legacy` to reproduce substring decisions while migrating.
+- Check installed license files, compare snapshots, and export portable JSON reports.
+- Add a read-only GitHub Action and a reproducible comparison of 26 npm release pairs.
+- Preserve the original command name, inventory formats and callback API. Return policy errors to callers.
+- Replace the legacy installation reader with an offline scanner. Requires Node 20.17+ on 20.x or 22.9+.
+- Forked from [davglass/license-checker](https://github.com/davglass/license-checker). Its changelog follows.
+
 ### v25.0.1 (2019/01/10 19:29 +00:00)
 - [f1c835b](https://github.com/davglass/license-checker/commit/f1c835b991b65dc928eafe64c29b73df9e703169) Updated readme with new args (@davglass)
 - [ada667f](https://github.com/davglass/license-checker/commit/ada667f28e8ef4e96b5b6059fe05541d05ca936c) changelog (@davglass)

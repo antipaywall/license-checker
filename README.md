@@ -1,182 +1,139 @@
-NPM License Checker
-===================
+# Antipaywall License Checker
 
-[![Build Status](https://www.travis-ci.org/davglass/license-checker.svg?branch=master)](https://www.travis-ci.org/davglass/license-checker)
+Find out when an npm dependency changes its license. Check the declaration in `package.json` against the files you installed. Run the same check in CI.
 
-*As of v17.0.0 the `failOn` and `onlyAllow` arguments take semicolons as delimeters instead of commas. Some license names contain
-commas and it messed with the parsing*
-
-Ever needed to see all the license info for a module and its dependencies?
-
-It's this easy:
-
-```shell
-npm install -g license-checker
-
-mkdir foo
-cd foo
-npm install yui-lint
-license-checker
+```text
+@gracefullight/json-adapter  3.8.0 → 3.9.0
+  Declaration changed from Apache-2.0 to SEE LICENSE IN LICENSE.
+  File identification changed from Apache-2.0 to LicenseRef-MITNC-1.0.
+  License file contents changed.
 ```
 
-You should see something like this:
+That release added a restriction on Anthropic. The original `license-checker` accepted it under `--onlyAllow MIT`. This fork rejects it. [Reproduce the comparison](#reproduce-the-comparison).
 
-```
-├─ cli@0.4.3
-│  ├─ repository: http://github.com/chriso/cli
-│  └─ licenses: MIT
-├─ glob@3.1.14
-│  ├─ repository: https://github.com/isaacs/node-glob
-│  └─ licenses: UNKNOWN
-├─ graceful-fs@1.1.14
-│  ├─ repository: https://github.com/isaacs/node-graceful-fs
-│  └─ licenses: UNKNOWN
-├─ inherits@1.0.0
-│  ├─ repository: https://github.com/isaacs/inherits
-│  └─ licenses: UNKNOWN
-├─ jshint@0.9.1
-│  └─ licenses: MIT
-├─ lru-cache@1.0.6
-│  ├─ repository: https://github.com/isaacs/node-lru-cache
-│  └─ licenses: MIT
-├─ lru-cache@2.0.4
-│  ├─ repository: https://github.com/isaacs/node-lru-cache
-│  └─ licenses: MIT
-├─ minimatch@0.0.5
-│  ├─ repository: https://github.com/isaacs/minimatch
-│  └─ licenses: MIT
-├─ minimatch@0.2.9
-│  ├─ repository: https://github.com/isaacs/minimatch
-│  └─ licenses: MIT
-├─ sigmund@1.0.0
-│  ├─ repository: https://github.com/isaacs/sigmund
-│  └─ licenses: UNKNOWN
-└─ yui-lint@0.1.1
-   ├─ licenses: BSD
-      └─ repository: http://github.com/yui/yui-lint
+## Try the preview
+
+This is the source preview of `@antipaywall/license-checker`. Use Node 22.9+ or Node 20.17+ on the 20.x line. No npm release is required.
+
+In a checkout of this revision, install the checker separately from the project you want to scan.
+
+```sh
+npm ci --ignore-scripts
+checker="$PWD/bin/license-checker"
+
+# Switch to a project with dependencies already installed
+cd /path/to/project
+"$checker" --review
+"$checker" --review --json --out licenses.json
 ```
 
-An asterisk next to a license name means that it was deduced from
-an other file than package.json (README, LICENSE, COPYING, ...)
-You could see something like this:
+A review writes the report even when it finds problems. Open it in the [Antipaywall report viewer](https://www.antipaywall.org/tools/license-check#review) or read it locally. The viewer and [Open Source Ready](https://github.com/antipaywall/open-source-ready) integrations are companion previews. Keep reports private if the package names are sensitive.
 
-```
-└─ debug@2.0.0
-   ├─ repository: https://github.com/visionmedia/debug
-   └─ licenses: MIT*
-```
+| Exit | Meaning |
+| --- | --- |
+| 0 | Inventory completed or no findings for the requested checks |
+| 1 | A policy failed, a package needs review or license evidence changed |
+| 2 | Invalid input, incomplete installation or scan error. Discard any stale output. |
 
-Options
--------
+### Compare an upgrade
 
-* `--production` only show production dependencies.
-* `--development` only show development dependencies.
-* `--start [path of the initial json to look for]`
-* `--unknown` report guessed licenses as unknown licenses.
-* `--onlyunknown` only list packages with unknown or guessed licenses.
-* `--json` output in json format.
-* `--csv` output in csv format.
-* `--csvComponentPrefix` prefix column for component in csv format.
-* `--out [filepath]` write the data to a specific file.
-* `--customPath` to add a custom Format file in JSON
-* `--exclude [list]` exclude modules which licenses are in the comma-separated list from the output
-* `--relativeLicensePath` output the location of the license files as relative paths
-* `--summary` output a summary of the license usage',
-* `--failOn [list]` fail (exit with code 1) on the first occurrence of the licenses of the semicolon-separated list
-* `--onlyAllow [list]` fail (exit with code 1) on the first occurrence of the licenses not in the semicolon-seperated list
-* `--packages [list]` restrict output to the packages (package@version) in the semicolon-seperated list
-* `--excludePackages [list]` restrict output to the packages (package@version) not in the semicolon-seperated list
-* `--excludePrivatePackages` restrict output to not include any package marked as private
-* `--direct look for direct dependencies only`
+```sh
+# Before updating, save a baseline from a trusted installation
+"$checker" --production --excludePrivatePackages --snapshot baseline.json
 
-Exclusions
-----------
-A list of licenses is the simplest way to describe what you want to exclude.
-
-You can use valid [SPDX identifiers](https://spdx.org/licenses/).
-You can use valid SPDX expressions like `MIT OR X11`.
-You can use non-valid SPDX identifiers, like `Public Domain`, since `npm` does
-support some license strings that are not SPDX identifiers.
-
-Examples
---------
-
-```
-license-checker --json > /path/to/licenses.json
-license-checker --csv --out /path/to/licenses.csv
-license-checker --unknown
-license-checker --customPath customFormatExample.json
-license-checker --exclude 'MIT, MIT OR X11, BSD, ISC'
-license-checker --packages 'react@16.3.0;react-dom@16.3.0;lodash@4.3.1'
-license-checker --excludePackages 'internal-1;internal-2'
-license-checker --onlyunknown
+# After installing your update, use the same filters
+"$checker" --production --excludePrivatePackages --compare baseline.json
+"$checker" --production --excludePrivatePackages --compare baseline.json --json --out changes.json
 ```
 
-Custom format
--------------
+Review each finding before replacing the baseline. In CI, protect the baseline from unreviewed changes. A one-off review has no previous release to compare with.
 
-The `--customPath` option can be used with CSV to specify the columns. Note that
-the first column, `module_name`, will always be used.
+A version bump alone is quiet. A change to the declaration, identified license, file bytes or reported label counts, even at the same version. A changed copyright year can trigger a review. The comparison groups by name, checks retained versions first and reports uncertainty when several earlier versions could have been replaced. Added packages get the normal review. Additions and removals alone do not count as license changes.
 
-When used with JSON format, it will add the specified items to the usual ones.
+### Bring your existing policy
 
-The available items are the following:
-- name
-- version
-- description
-- repository
-- publisher
-- email
-- url
-- licenses
-- licenseFile
-- licenseText
-- licenseModified
+```sh
+"$checker" --onlyAllow 'MIT;ISC;Apache-2.0' --production --excludePrivatePackages
+"$checker" --review --onlyAllow 'MIT;ISC' --json --out policy.json
+```
 
-You can also give default values for each item.
-See an example in [customFormatExample.json](customFormatExample.json).
+The CLI retains the `license-checker` command and adds `antipaywall-license-checker` for use alongside the original. Use the full path or the second name while testing both versions.
 
-Requiring
----------
+| Label | Result for `--onlyAllow MIT` |
+| --- | --- |
+| `MIT` | Pass if no conflicting evidence |
+| `MIT*` | Fail. The star marks an inference. |
+| `MIT-0` | Fail. Different SPDX identifier. |
+| `LicenseRef-MITNC-1.0` | Fail. Custom license. |
+| `MIT OR Apache-2.0` | Fail. Allow the complete expression to accept it. |
+| `MIT` with a conflicting license file | Fail. Inspect the release. |
 
+- Matching is case-sensitive. Use semicolons between complete labels. For old manifest arrays, every entry must be allowed. The checker does not select a branch of an SPDX expression for you.
+- `--failOn 'GPL-3.0-only;AGPL-3.0-only'` blocks exact labels. Choose one policy. Both policies also check for contradictory or unreadable evidence.
+- `--legacy --onlyAllow MIT` simulates the older substring decision and skips the file cross-check. Use it to explain differences during migration. It cannot be combined with a review, snapshot or comparison.
+- `--json` by itself keeps the inventory keyed by `name@version`, including local paths. A package can have a new `licenseIssues` field. Add `--review` for a portable report and a nonzero exit on findings.
+
+## GitHub Actions
+
+Replace `<commit-sha>` with the full commit you reviewed. In an existing job with the repository checked out and Node set up, install the project, then run the action.
+
+```yaml
+- run: npm ci --ignore-scripts
+- uses: antipaywall/license-checker@<commit-sha>
+  id: licenses
+  with:
+    production: 'true'
+    only-allow: 'MIT;ISC;Apache-2.0'
+    # baseline: baseline.json
+```
+
+The action runs on a Bash runner with Node and npm. It installs its own locked tools in a temporary directory with lifecycle scripts disabled. It needs read access to the checkout and npm registry access for those tools. It never installs the target project. Use read-only repository permissions.
+
+`working-directory` defaults to the checkout root. `baseline` is relative to that directory. `production` defaults to false and `exclude-private` to true. Omit `only-allow` to review without an allowlist. Outputs are `report` (absolute JSON path), `findings` (flagged packages) and `changes` (changed records). A failing review still writes its report and job summary. Use `if: always()` on any later step that reads the report.
+
+## Coverage and limits
+
+The scanner reads local files. It never imports a scanned package or runs installation scripts. Use an installed npm tree, including any workspace links inside the project. Yarn Plug'n'Play, lockfile-only scans and links outside the selected root are unsupported. Missing required dependencies stop a strict scan. Optional packages absent on this platform are outside the result.
+
+- The default inventory includes the named, versioned root and installed packages, including extraneous ones. `--production` and `--development` follow the respective root dependencies and their runtime dependencies. `--direct` stops after one level.
+- `--packages 'a@1.0.0;b@2.0.0'`, `--excludePackages`, `--excludePrivatePackages` and `--exclude 'MIT,ISC'` filter **before** policy checks. A filtered report only covers those packages. `--unknown` relabels guesses as `UNKNOWN`. `--onlyunknown` limits inventory to missing or guessed labels.
+- The scanner looks for root LICENSE, LICENCE and COPYING files and simple `SEE LICENSE IN` pointers. It inspects at most 16 candidates of at most 1 MiB each. A declaration alone can pass a policy when no file is present. Check for missing files with `licenseHash === null`.
+- Identification uses SPDX identifiers, normalized text fingerprints and heuristics for common terms. Ambiguous, modified or unsupported terms may need manual review. A finding can reflect a legitimate dual license. A clean result cannot establish legal compatibility.
+- The report has `schemaVersion: 1`, `packages` and `changes`. Each package includes name, version, label (`license`), declaration (`declared`), file result (`detected`), `issues` and `licenseHash`. For one file the hash is SHA-256 of its original bytes. For multiple files it hashes the JSON array of sorted filename and SHA-256 pairs. No local paths or full license bodies are included.
+- For a readiness check, set `OSR_LICENSE_REPORT` to the absolute report path before running Open Source Ready. Its checklist also verifies coverage against npm lockfile versions 2 and 3. Use an unfiltered report for that check.
+
+Use `--help` for all options. Inventory output includes `--summary`, `--csv`, `--markdown`, `--relativeLicensePath` and `--files DIR`. For custom columns see [customFormatExample.json](customFormatExample.json).
+
+## Node API
 
 ```js
-var checker = require('license-checker');
-
-checker.init({
-    start: '/path/to/start/looking'
-}, function(err, packages) {
-    if (err) {
-        //Handle error
-    } else {
-        //The sorted package data
-        //as an Object
-    }
+const checker = require('@antipaywall/license-checker');
+const { modules, report, failed } = checker.scan({
+  start: process.cwd(), review: true, onlyAllow: 'MIT;ISC'
 });
+if (failed) console.error(report.changes, report.packages.filter(p => p.issues.length));
 ```
 
-Debugging
----------
+`scan` is synchronous and throws on input or filesystem errors. `init(options, callback)` retains the original callback shape `(error, modules)`. On a policy failure it returns `error.code === 'ELICENSE'` with the inventory. The embedding process controls its own exit status.
 
-license-checker uses [debug](https://www.npmjs.com/package/debug) for internal logging. There’s two internal markers:
+## Reproduce the comparison
 
-* `license-checker:error` for errors
-* `license-checker:log` for non-errors
-
-Set the `DEBUG` environment variable to one of these to see debug output:
-
-```shell
-$ export DEBUG=license-checker*; license-checker
-scanning ./yui-lint
-├─ cli@0.4.3
-│  ├─ repository: http://github.com/chriso/cli
-│  └─ licenses: MIT
-# ...
+```sh
+npm ci --ignore-scripts
+npm test
+npm run test:package
+node scripts/check-releases.js
 ```
 
-How Licenses are Found
-----------------------
+The optional last command fetches [52 pinned npm archives](scripts/releases.json), verifies each SHA-512 integrity value and reads only the manifest and root LICENSE from each release. It runs no downloaded code. The legacy column uses this fork's compatibility mode. See the [original investigation](https://www.antipaywall.org/research/license-changes) for the separate published scanner tests and sample selection.
 
-We walk through the `node_modules` directory with the [`read-installed`](https://www.npmjs.org/package/read-installed) module. Once we gathered a list of modules we walk through them and look at all of their `package.json`'s, We try to identify the license with the [`spdx`](https://www.npmjs.com/package/spdx) module to see if it has a valid SPDX license attached. If that fails, we then look into the module for the following files: `LICENSE`, `LICENCE`, `COPYING`, & `README`.
+| MIT-only check | Before the update | After adopting MITNC |
+| --- | ---: | ---: |
+| Legacy simulation | 25/26 passed | 26/26 passed |
+| Strict default | 25/26 passed | 0/26 passed |
 
-If one of the those files are found (in that order) we will attempt to parse the license data from it with a list of known license texts. This will be shown with the `*` next to the name of the license to show that we "guessed" at it.
+The comparison identified a change in all 26 pairs. This sample covers one license transition and cannot estimate error rates across npm.
+
+## Credits
+
+Forked from [Dav Glass and contributors](https://github.com/davglass/license-checker). Original [BSD license](LICENSE) and contribution history retained. [tom-mi reported the partial match](https://github.com/RSeidelsohn/license-checker-rseidelsohn/issues/129) and [Alexey Fateev proposed preferring local license references over guesses](https://github.com/RSeidelsohn/license-checker-rseidelsohn/pull/172) in the RSeidelsohn fork.

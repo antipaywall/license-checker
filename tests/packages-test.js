@@ -1,15 +1,15 @@
+const { describe, it } = require('node:test');
 var assert = require('assert'),
     path = require('path'),
     spawn = require('child_process').spawnSync;
 
 describe('bin/license-checker', function() {
-    this.timeout(8000);
 
     it('should restrict the output to the provided packages', function() {
         var restrictedPackages = [
-            'readable-stream@1.1.14',
-            //'spdx-satisfies@4.0.0',
-            'y18n@3.2.1',
+            'chalk@4.1.2',
+            //'spdx-satisfies@6.0.1',
+            'nopt@9.0.0',
         ];
         var output = spawn('node', [path.join(__dirname, '../bin/license-checker'), '--json', '--packages', restrictedPackages.join(';')], {
             cwd: path.join(__dirname, '../'),
@@ -20,9 +20,9 @@ describe('bin/license-checker', function() {
 
     it('should exclude provided excludedPackages from the output', function() {
         var excludedPackages = [
-            'readable-stream@1.1.14',
-            'spdx-satisfies@4.0.0',
-            'y18n@3.2.1',
+            'chalk@4.1.2',
+            'spdx-satisfies@6.0.1',
+            'nopt@9.0.0',
         ];
         var output = spawn('node', [path.join(__dirname, '../bin/license-checker'), '--json', '--excludePackages', excludedPackages.join(';')], {
             cwd: path.join(__dirname, '../'),

@@ -1,0 +1,33 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [master, 'feat/**', 'fix/**']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run test:package
+      - name: Test the composite action on a minimal project
+        uses: ./
+        id: review
+        with:
+          working-directory: tests/fixtures/excludeBSD
+          only-allow: BSD-3-Clause
+      - name: Verify action outputs
+        env:
+          REPORT: ${{ steps.review.outputs.report }}
+        run: node -e "require('node:assert/strict').equal(require(process.env.REPORT).packages[0].license, 'BSD-3-Clause')"

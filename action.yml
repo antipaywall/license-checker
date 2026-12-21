@@ -1,0 +1,41 @@
+name: Antipaywall license checker
+description: Compare installed npm licenses with a baseline and review package declarations against files.
+inputs:
+  working-directory:
+    description: Installed Node project relative to the checkout
+    default: '.'
+  baseline:
+    description: Optional snapshot relative to the project
+    default: ''
+  only-allow:
+    description: Exact license labels separated by semicolons
+    default: ''
+  production:
+    description: Follow runtime dependencies only
+    default: 'false'
+  exclude-private:
+    description: Skip packages marked private
+    default: 'true'
+outputs:
+  report:
+    description: Absolute path to the JSON report, also written when findings fail the step
+    value: ${{ steps.review.outputs.report }}
+  findings:
+    description: Count of packages with issues
+    value: ${{ steps.review.outputs.findings }}
+  changes:
+    description: Count of changed license records
+    value: ${{ steps.review.outputs.changes }}
+runs:
+  using: composite
+  steps:
+    - name: Review installed licenses
+      id: review
+      shell: bash
+      env:
+        AP_PROJECT: ${{ inputs.working-directory }}
+        AP_BASELINE: ${{ inputs.baseline }}
+        AP_ONLY_ALLOW: ${{ inputs.only-allow }}
+        AP_PRODUCTION: ${{ inputs.production }}
+        AP_EXCLUDE_PRIVATE: ${{ inputs.exclude-private }}
+      run: node "$GITHUB_ACTION_PATH/scripts/action.js"

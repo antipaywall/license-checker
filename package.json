@@ -1,8 +1,8 @@
 {
-  "name": "license-checker",
-  "description": "Check license info for a package",
+  "name": "@antipaywall/license-checker",
+  "description": "Review installed npm licenses, catch mismatches and compare upgrades with a saved baseline.",
   "author": "Dav Glass <davglass@gmail.com>",
-  "version": "25.0.1",
+  "version": "1.0.0-rc.0",
   "contributors": [
     "Adam Weber <adamweber01@gmail.com>",
     "Andrew Couch <andy@couchand.com>",
@@ -57,30 +57,11 @@
     "zodiac403 <zodiac403@gmx.de>"
   ],
   "dependencies": {
-    "chalk": "^2.4.1",
-    "debug": "^3.1.0",
-    "mkdirp": "^0.5.1",
-    "nopt": "^4.0.1",
-    "read-installed": "~4.0.3",
-    "semver": "^5.5.0",
-    "spdx-correct": "^3.0.0",
-    "spdx-expression-parse": "^3.0.0",
-    "spdx-satisfies": "^4.0.0",
+    "chalk": "^4.1.2",
+    "nopt": "^9.0.0",
+    "spdx-expression-parse": "^5.0.0",
+    "spdx-satisfies": "^6.0.1",
     "treeify": "^1.1.0"
-  },
-  "devDependencies": {
-    "camden.jshint": "github:cfjedimaster/brackets-jshint",
-    "detectionizr": "*",
-    "eslint": "^4.19.1",
-    "format-package-json": "^0.2.0",
-    "git-contributors": "^0.2.3",
-    "github-changes": "^1.1.2",
-    "istanbul": "^0.4.3",
-    "jenkins-mocha": "^6.0.0",
-    "locale": "^0.1.0",
-    "queue": "^4.4.2",
-    "request": "^2.85.0",
-    "rimraf": "^2.6.2"
   },
   "keywords": [
     "license",
@@ -90,32 +71,30 @@
   ],
   "main": "./lib/index.js",
   "bin": {
-    "license-checker": "./bin/license-checker"
+    "license-checker": "./bin/license-checker",
+    "antipaywall-license-checker": "./bin/license-checker"
   },
   "scripts": {
-    "changes": "github-changes -o davglass -r license-checker",
-    "contrib": "./scripts/contrib.js",
-    "pretest": "eslint --fix .",
-    "test": "jenkins-mocha ./tests/*.js",
-    "posttest": "nyc check-coverage && nyc report -r lcov -r text -r text-summary"
+    "test": "node --test tests/*.js",
+    "test:package": "node scripts/test-package.js"
   },
-  "preferGlobal": true,
   "bugs": {
-    "url": "http://github.com/davglass/license-checker/issues"
+    "url": "https://github.com/antipaywall/platform/issues"
   },
   "license": "BSD-3-Clause",
   "repository": {
     "type": "git",
-    "url": "http://github.com/davglass/license-checker.git"
+    "url": "git+https://github.com/antipaywall/license-checker.git"
   },
-  "nyc": {
-    "check-coverage": true,
-    "exclude": [
-      "**/tests/*.js"
-    ],
-    "lines": 99,
-    "statements": 99,
-    "functions": 100,
-    "branches": 99
-  }
+  "homepage": "https://www.antipaywall.org/tools/license-check",
+  "engines": {
+    "node": "^20.17.0 || >=22.9.0"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ]
 }
