@@ -1,10 +1,13 @@
+const { before, describe, it } = require('node:test');
 var assert = require('assert'),
     path = require('path'),
-    util = require('util'),
     checker = require('../lib/index'),
     args = require('../lib/args'),
     chalk = require('chalk'),
     fs = require('fs');
+
+const packageCount = new Set(Object.entries(require('../package-lock.json').packages)
+    .map(([folder, pkg]) => (pkg.name || folder.split('node_modules/').pop()) + '@' + pkg.version)).size;
 
 describe('main tests', function() {
 
@@ -18,8 +21,7 @@ describe('main tests', function() {
     
     describe('should parse local with unknown', function() {
         var output;
-        before(function(done) {
-            this.timeout(5000);
+        before(function(t, done) {
             checker.init({
                 start: path.join(__dirname, '../')
             }, function(err, sorted) {
@@ -29,24 +31,24 @@ describe('main tests', function() {
         });
 
         it('and give us results', function() {
-            assert.equal(Object.keys(output).length > 70, true);
-            assert.equal(output['abbrev@1.0.9'].licenses, 'ISC');
+            assert.equal(Object.keys(output).length, packageCount);
+            assert.equal(output['abbrev@4.0.0'].licenses, 'ISC');
         });
 
         it('and convert to CSV', function() {
             var str = checker.asCSV(output);
             assert.equal('"module name","license","repository"', str.split('\n')[0]);
-            assert.equal('"abbrev@1.0.9","ISC","https://github.com/isaacs/abbrev-js"', str.split('\n')[1]);
+            assert.equal('"abbrev@4.0.0","ISC","https://github.com/npm/abbrev-js"', str.split('\n').find(line => line.includes('abbrev@')));
         });
         it('and convert to MarkDown', function() {
             var str = checker.asMarkDown(output);
-            assert.equal('[abbrev@1.0.9](https://github.com/isaacs/abbrev-js) - ISC', str.split('\n')[0]);
+            assert.equal('[abbrev@4.0.0](https://github.com/npm/abbrev-js) - ISC', str.split('\n').find(line => line.includes('abbrev@')));
         });
     });
 
     describe('should parse local with unknown and custom format', function() {
         var output;
-        before(function(done) {
+        before(function(t, done) {
             var format = {
                 'name': '<<Default Name>>',
                 'description': '<<Default Description>>',
@@ -63,8 +65,8 @@ describe('main tests', function() {
         });
 
         it('and give us results', function() {
-            assert.ok(Object.keys(output).length > 70);
-            assert.equal(output['abbrev@1.0.9'].description, 'Like ruby\'s abbrev module, but in js');
+            assert.equal(Object.keys(output).length, packageCount);
+            assert.equal(output['abbrev@4.0.0'].description, 'Like ruby\'s abbrev module, but in js');
         });
 
         it('and convert to CSV', function() {
@@ -76,7 +78,7 @@ describe('main tests', function() {
 
             var str = checker.asCSV(output, format);
             assert.equal('"module name","name","description","pewpew"', str.split('\n')[0]);
-            assert.equal('"abbrev@1.0.9","abbrev","Like ruby\'s abbrev module, but in js","<<Should Never be set>>"', str.split('\n')[1]);
+            assert.equal('"abbrev@4.0.0","abbrev","Like ruby\'s abbrev module, but in js","<<Should Never be set>>"', str.split('\n').find(line => line.includes('abbrev@')));
         });
 
         it('and convert to CSV with component prefix', function() {
@@ -88,7 +90,7 @@ describe('main tests', function() {
 
             var str = checker.asCSV(output, format, "main-module");
             assert.equal('"component","module name","name","description","pewpew"', str.split('\n')[0]);
-            assert.equal('"main-module","abbrev@1.0.9","abbrev","Like ruby\'s abbrev module, but in js","<<Should Never be set>>"', str.split('\n')[1]);
+            assert.equal('"main-module","abbrev@4.0.0","abbrev","Like ruby\'s abbrev module, but in js","<<Should Never be set>>"', str.split('\n').find(line => line.includes('abbrev@')));
 
         });
 
@@ -100,13 +102,13 @@ describe('main tests', function() {
             };
 
             var str = checker.asMarkDown(output, format);
-            assert.equal(' - **[abbrev@1.0.9](https://github.com/isaacs/abbrev-js)**', str.split('\n')[0]);
+            assert.equal(' - **[abbrev@4.0.0](https://github.com/npm/abbrev-js)**', str.split('\n').find(line => line.includes('abbrev@')));
         });
     });
 
     describe('should parse local without unknown', function() {
         var output;
-        before(function(done) {
+        before(function(t, done) {
             checker.init({
                 start: path.join(__dirname, '../'),
                 unknown: true
@@ -118,16 +120,17 @@ describe('main tests', function() {
 
         it('should give us results', function() {
             assert.ok(output);
-            assert.ok(Object.keys(output).length > 20);
+            assert.equal(Object.keys(output).length, packageCount);
         });
     });
 
     function parseAndExclude(parsePath, licenses, result) {
-        return function(done) {
+        return function(t, done) {
             checker.init({
                 start: path.join(__dirname, parsePath),
                 exclude: licenses
             }, function(err, filtered) {
+                if (err) return done(err);
                 result.output = filtered;
                 done();
             });
@@ -213,18 +216,15 @@ describe('main tests', function() {
     });
 
     function parseAndFailOn(key, parsePath, licenses, result) {
-        return function(done) {
-            var exitCode = 0;
-            process.exit = function(code) {
-                exitCode = code;
-            };
+        return function(t, done) {
             var config = {
                 start: path.join(__dirname, parsePath)
             };
             config[key] = licenses;
             checker.init(config, function(err, filtered) {
                 result.output = filtered;
-                result.exitCode = exitCode;
+                result.exitCode = err?.code === 'ELICENSE' ? 1 : 0;
+                if (err && err.code !== 'ELICENSE') return done(err);
                 done();
             });
         };
@@ -250,20 +250,16 @@ describe('main tests', function() {
 
     describe('should not exit on complete list', function() {
         var result={};
-        before(parseAndFailOn('onlyAllow', '../', "MIT;ISC;MIT;BSD-3-Clause;BSD;Apache-2.0;" +
-            "BSD-2-Clause;Apache*;BSD*;CC-BY-3.0;Unlicense;CC0-1.0;The MIT License;AFLv2.1,BSD;" +
-            "Public Domain;Custom: http://i.imgur.com/goJdO.png;WTFPL*;Apache License, Version 2.0;" +
-            "WTFPL;(MIT AND CC-BY-3.0);Custom: https://github.com/substack/node-browserify;" +
-            "BSD-3-Clause OR MIT;(WTFPL OR MIT)", result));
+        before(parseAndFailOn('onlyAllow', './fixtures/excludeBSD', 'ISC; BSD-3-Clause; MIT', result));
 
-        it('should not exist if list is complete', function() {
+        it('should not exit if list is complete', function() {
             assert.equal(result.exitCode, 0);
         });
     });
 
     describe('should exit on given list of failOn licenses', function() {
         var result={};
-        before(parseAndFailOn('failOn', '../', "Apache License, Version 2.0", result));
+        before(parseAndFailOn('failOn', './fixtures/excludeWithComma', "Apache License, Version 2.0", result));
 
         it('should exit on Apache License, Version 2.0 licensed modules from results', function() {
             assert.equal(result.exitCode, 1);
@@ -290,7 +286,7 @@ describe('main tests', function() {
 
     describe('should parse local and handle private modules', function() {
         var output;
-        before(function(done) {
+        before(function(t, done) {
             checker.init({
                 start: path.join(__dirname, './fixtures/privateModule'),
             }, function(err, filtered) {
@@ -312,9 +308,9 @@ describe('main tests', function() {
 
     describe('should treat license file over custom urls', function() {
 
-        it('should recognise a custom license at a url', function(done) {
+        it('should recognise a custom license at a url', function(t, done) {
             checker.init({
-                start: path.join(__dirname, '../node_modules/locale')
+                start: path.join(__dirname, './fixtures/url-and-file')
             }, function(err, output) {
                 var item = output[Object.keys(output)[0]];
                 assert.equal(item.licenses, 'MIT*');
@@ -325,7 +321,7 @@ describe('main tests', function() {
 
     describe('should treat URLs as custom licenses', function() {
         var output;
-        before(function(done) {
+        before(function(t, done) {
             checker.init({
                 start: path.join(__dirname, './fixtures/custom-license-url')
             }, function(err, filtered) {
@@ -346,7 +342,7 @@ describe('main tests', function() {
 
     describe('should treat file references as custom licenses', function() {
         var output;
-        before(function(done) {
+        before(function(t, done) {
             checker.init({
                 start: path.join(__dirname, './fixtures/custom-license-file')
             }, function(err, filtered) {
@@ -366,7 +362,7 @@ describe('main tests', function() {
     });
 
     describe('error handler', function() {
-        it('should init without errors', function(done) {
+        it('should init without errors', function(t, done) {
             checker.init({
                 start: path.join(__dirname, '../'),
                 development: true
@@ -376,11 +372,11 @@ describe('main tests', function() {
             });
         });
         
-        it('should init with errors (npm packages not found)', function(done) {
+        it('should init with errors (npm packages not found)', function(t, done) {
             checker.init({
                 start: 'C:\\'
             }, function(err) {
-                assert.ok(util.isError(err));
+                assert.ok(err instanceof Error);
                 done();
             });
         });
@@ -428,7 +424,7 @@ describe('main tests', function() {
 
     describe('custom formats', function() {
 
-        it('should create a custom format using customFormat successfully', function(done) {
+        it('should create a custom format using customFormat successfully', function(t, done) {
             checker.init({
                 start: path.join(__dirname, '../'),
                 customFormat: {
@@ -447,7 +443,7 @@ describe('main tests', function() {
             });
         });
 
-        it('should create a custom format using customPath', function(done) {
+        it('should create a custom format using customPath', function(t, done) {
             process.argv.push('--customPath');
             process.argv.push('./customFormatExample.json');
 
@@ -479,12 +475,12 @@ describe('main tests', function() {
 
     describe('should output the module location', function() {
 
-        it('as absolute path', function(done) {
+        it('as absolute path', function(t, done) {
             checker.init({
                 start: path.join(__dirname, '../')
             }, function(err, output) {
                 Object.keys(output).map(function(key) {
-                    var expectedPath = path.join(__dirname, '../');
+                    var expectedPath = path.resolve(__dirname, '../');
                     var actualPath = output[key].path.substr(0, expectedPath.length);
                     assert.equal(actualPath, expectedPath);
                 });
@@ -496,7 +492,7 @@ describe('main tests', function() {
 
     describe('should output the location of the license files', function() {
 
-        it('as absolute paths', function(done) {
+        it('as absolute paths', function(t, done) {
             checker.init({
                 start: path.join(__dirname, '../')
             }, function(err, output) {
@@ -505,7 +501,7 @@ describe('main tests', function() {
                 }).filter(function(dep) {
                     return dep.licenseFile !== undefined;
                 }).forEach(function(dep) {
-                    var expectedPath = path.join(__dirname, '../');
+                    var expectedPath = path.resolve(__dirname, '../');
                     var actualPath = dep.licenseFile.substr(0, expectedPath.length);
                     assert.equal(actualPath, expectedPath);
                 });
@@ -513,7 +509,7 @@ describe('main tests', function() {
             });
         });
 
-        it('as relative paths when using relativeLicensePath', function(done) {
+        it('as relative paths when using relativeLicensePath', function(t, done) {
             checker.init({
                 start: path.join(__dirname, '../'),
                 relativeLicensePath: true
@@ -532,7 +528,7 @@ describe('main tests', function() {
 
     describe('handle copytight statement', function(){
 
-        it('should output copyright statements when configured in custom format', function(done) {
+        it('should output copyright statements when configured in custom format', function(t, done) {
             checker.init({
                 start: path.join(__dirname, '../'),
                 customFormat: {
@@ -543,8 +539,8 @@ describe('main tests', function() {
                     publisher: false
                 }
             }, function(err, output) {
-                assert(output.hasOwnProperty('abbrev@1.0.9'), 'Check if the expected package still exists.');
-                assert.equal(output['abbrev@1.0.9'].copyright, 'Copyright (c) Isaac Z. Schlueter and Contributors');
+                assert(output.hasOwnProperty('abbrev@4.0.0'), 'Check if the expected package still exists.');
+                assert.equal(output['abbrev@4.0.0'].copyright, 'Copyright (c) Isaac Z. Schlueter and Contributors*');
                 done();
             });
 
@@ -554,7 +550,7 @@ describe('main tests', function() {
 
     describe('should only list UNKNOWN or guessed licenses successful', function() {
         var output;
-        before(function(done) {
+        before(function(t, done) {
             checker.init({
                 start: path.join(__dirname, '../'),
                 onlyunknown: true
@@ -581,7 +577,7 @@ describe('main tests', function() {
 
     describe('should only list UNKNOWN or guessed licenses with errors (argument missing)', function() {
         var output;
-        before(function(done) {
+        before(function(t, done) {
             checker.init({
                 start: path.join(__dirname, '../'),
                 production: true
@@ -667,7 +663,7 @@ describe('main tests', function() {
         });
     
         it('as files', function() {
-            var out = path.join(require('os').tmpdir(), 'lc'),
+            var out = fs.mkdtempSync(path.join(require('os').tmpdir(), 'license-export-')),
                 files;
             checker.asFiles({
                 foo: {
@@ -682,7 +678,7 @@ describe('main tests', function() {
 
             files = fs.readdirSync(out);
             assert.equal('foo-LICENSE.txt', files[0]);
-            require('rimraf').sync(out);
+            fs.rmSync(out, { recursive: true });
         });
     
     });

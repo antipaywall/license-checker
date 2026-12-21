@@ -1,3 +1,4 @@
+const { describe, it } = require('node:test');
 var assert = require('assert'),
     licenseFiles = require('../lib/license-files');
 

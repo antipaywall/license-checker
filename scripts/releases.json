@@ -1,0 +1,262 @@
+[
+  {
+    "name": "oh-my-agent",
+    "version": "27.7.0",
+    "integrity": "sha512-b8BoZfMl2D7sTWhJTBkNyanUWnQZvYMJ29z+HX30BgOdw/tb2J2SYVO5aHbpV/fxMMoDV6nTYR5dBzC9OxX4ew=="
+  },
+  {
+    "name": "oh-my-agent",
+    "version": "27.7.1",
+    "integrity": "sha512-3uoczXiWcCVBVofs3041VBE+hrRYzY8hz9xYsD92Q6cnm5JF2rm2Q/VEs6giVF8eBD3wpdY8Fssi7ODSn/DkUQ=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-baidu-analytics",
+    "version": "1.0.0",
+    "integrity": "sha512-aYULIvum/iECPCD7ddQ7/5yHw0hMuYNvq0uMjnbUAqu5+RLQJzOH1q5MJ17xfv1MDF+p8SYyO4kVqkDgBfB3pQ=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-baidu-analytics",
+    "version": "1.0.1",
+    "integrity": "sha512-l03dedai/Q6icW81AGHGdgR4ubpRBuaBqaGHW1ZZG8HhpW3oAOK2NcGknwcfl6ATyOuNMrGE+rQ01Im1Mt6U1g=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-channelio",
+    "version": "1.0.0",
+    "integrity": "sha512-aefEhS/xoWJUUt5R6vH1Akir5SIwiXWpHai11xBFOHIQqeJN53s/PBF+c+BUWQBLYROJE/WY0G5+Y3Iy3ZfFXw=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-channelio",
+    "version": "1.0.1",
+    "integrity": "sha512-QRCpem+gYzL7pDgik0xAQ6xFSLgyg9ACF0LmyhcFJc0QkIp8MPLmOb0Pb8ExUpfiiu8xzmfFr0sTdZl6e6pIoQ=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-chatra",
+    "version": "1.0.0",
+    "integrity": "sha512-2et8UndHyvAXGy/lhPZ/FgyP5iLaAHn8NrkT3lNEgF1ZArj0l3p7vSsekbi2WgyiNBUir85ZMtupNHk0aAh74A=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-chatra",
+    "version": "1.0.1",
+    "integrity": "sha512-CLciCFvuQKL5di4oYw5Lh2YnrKDdZ9EhGR9E8dbXuzIoEpH9QWztuyAFxWRqkMs7hIpzEY7EoSjJOZvB6f97Vg=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-cloudflare-analytics",
+    "version": "1.0.0",
+    "integrity": "sha512-CqLIJd8Wuj5JiZe+bf9DAr8b1Q2yXWDWegVD7vcHynJpcX5etaGa79v80rqCId5KqKgzQMhLxOSXjF2LJe5lzQ=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-cloudflare-analytics",
+    "version": "1.0.1",
+    "integrity": "sha512-h8S7qlLs0PiUI7hJpYsSxAYBwdnCXbLLhPVJKmm2AwohFhFzyuCxTLX2KwrJrB9+Fq9dPvXHO2oVohwXYBYKJQ=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-copy-markdown",
+    "version": "0.4.0",
+    "integrity": "sha512-cwVxX7QUPNerD5pq46+7HXVkqY+nW0GsJBIOUgWqSFRz712xX66TJsb1H1AuPrgUh6V/DTwaXnzS6MuYc7Tncg=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-copy-markdown",
+    "version": "0.4.1",
+    "integrity": "sha512-UPisWMsLG2GtGqeQk+OkOg9/OgQAp6sdO67dJhbUU7uQprknISkSwbalKeEeYlKjYA9TjTaPvWqK66gPLkeLaw=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-gitter",
+    "version": "1.0.0",
+    "integrity": "sha512-y1X9j08fawf45sETnTEnBsPCJU/b6ii/O8HwM+J9kBiJ3fXAJIOTliN339thcEdOZOKpSZ7Q7Exjp2ANGtKJUQ=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-gitter",
+    "version": "1.0.1",
+    "integrity": "sha512-321bP/4qPkGSV3sJXGQnlD1KkKswY/mfX6qRarSkzlWXvdZ4EUJ07QpG7vchfMk3zTs40o2qgtvHKcwyeb1Y1g=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-google-adsense",
+    "version": "1.0.0",
+    "integrity": "sha512-1NMe5dbiuKnnbU6Ve5RxP5gGqtqFrLrQ4u7CRwoK1ZhA4CpBROSiFNSV1Ab/qGlmJ5WdX3ZeadZKr5uXxFNdtg=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-google-adsense",
+    "version": "1.0.1",
+    "integrity": "sha512-EjpCy91PUYYL1v7mODX6xBtxr49Xk9xufIkAWT/T5QVoo/rMbl5FXMmCbVx7QIdc2TLMYPgvUnpD1M/461v5ZQ=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-intercom",
+    "version": "1.0.0",
+    "integrity": "sha512-KTwXP+BrB7VYqKgEJarhUaJ5nk2u1bP9+uPuunhhm6aB4OgFl+0U8PZgXFBofBYDFZo/ErXFAU5vcXVKi7dt5w=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-intercom",
+    "version": "1.0.1",
+    "integrity": "sha512-XRAKmiyZ6exck0upW4IzvKBWEb0yoIHUxQz661L1Ij6mK+jyR2j2HolJd5kNjxxmakcOLiA3JzEdjfYVN3we+A=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-meta-pixel",
+    "version": "1.0.0",
+    "integrity": "sha512-hVgLdpSIMnTfL6TeV/qgBky+ic0aOOsDyUVSSj2r8fi3vrboG7XGvQY0d5Ib10Q8Oi2An9JOj8SZ9IraMnU7DQ=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-meta-pixel",
+    "version": "1.0.1",
+    "integrity": "sha512-6yxGovN6k+ciMF8y4klrq5BPLkrdH/rneX5M2Lxiw5i+Opw7F2/veCu0dy8/8ouWoT3mH0yBh+dFtdH6bVfopw=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-microsoft-clarity",
+    "version": "1.0.0",
+    "integrity": "sha512-tOFMgF8GdWL4VgdkuPiT/mDYbi4GgtOpq4hVWCg4O3XfSUd7TNGSrzNXnLiOzcO64gQSrBMpB3aQwIpi4gshdw=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-microsoft-clarity",
+    "version": "1.0.1",
+    "integrity": "sha512-1tW0oaRudYvBlAJexrewQlDIeW3ScFbc2ZdWVG0eXipRAI1J9Ox49g3Pacx4hEioOi+J7RVKhhTOTNblwEISQg=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-naver-analytics",
+    "version": "1.0.0",
+    "integrity": "sha512-3FRsUGl2I1eCNFaQSXUtrTuqwZYm99Ai0RY0YUK1sj3DHsUlVHpsQ0f3wZDekOACqsLPXzemWcI39pmyNTxy2g=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-naver-analytics",
+    "version": "1.0.1",
+    "integrity": "sha512-iEtPYKrCOtq2ErGw3BZn3r0mqCrKwL8eKiCMyYFmqvDXBlMiCb1/HP7697y8lCTVyAShdq7kh5LVILxMBsHZbw=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-sentry",
+    "version": "1.0.0",
+    "integrity": "sha512-fwlmCSZrJPhrc26anvr7LvtImaLAfrTzpNwVwqJVe/MVAuPgnt3k+Wbz8Om3RrDdai5fSPN2JPmj5waFRYmDAg=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-sentry",
+    "version": "1.0.1",
+    "integrity": "sha512-OHJWbMl2bBxcxRTeVIsJWjREz9dz2yD99sQaDzTt61Sr5n9GYfAvnPNwE/DEhQpolTEcFAuoeofqmL1KtMPgOg=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-tailwind",
+    "version": "1.1.0",
+    "integrity": "sha512-Gj74D0MxaknFZSswOSZQkRdvk3k3yLl09nt4Vb6G7Ft7hH41ytOt1pioeIe7C4aX1W0hUn5NTgWyMxKfxoW3BA=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-tailwind",
+    "version": "1.1.1",
+    "integrity": "sha512-5j973bDVsHNiigp4Z1h996whz2ee1fmF735jvbBphZmthxhcb+LSygXg9GoK2TupqYqAOI7oQJjPFT2dB372qA=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-vercel-analytics",
+    "version": "1.0.1",
+    "integrity": "sha512-6Xj63GIBadwLhoDVNpRXlEs3ieTetd8ZcNGKIJ8ADT0IjZIvcIW6CZFY5RgGtxuJ4PxFXVU2DDV14M2uXXTvGQ=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-vercel-analytics",
+    "version": "1.0.2",
+    "integrity": "sha512-xQwrbtCjLlm3u39BULpSM8laF685k+FRhjo1zdQcgOgMTKZeFDbdrIK0QMxg3ASaS9D0eDhhauSWW6MjKLP/KQ=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-yandex-metrica",
+    "version": "1.0.1",
+    "integrity": "sha512-Tsz3ghit3ZwP/RsqF3gExfdqrjjqz0W0FmAwOFBwAa82Xulr3Ij76KUbpljC5SSxRfYTVIpgHof9qqslKMrIeA=="
+  },
+  {
+    "name": "@gracefullight/docusaurus-plugin-yandex-metrica",
+    "version": "1.0.2",
+    "integrity": "sha512-1ZPSDsXDfr1/hlsdWCcsT7D2yr3z63TGBzk632Xr5XwxoKNQb6KskU1Hy0Fw1cmWUsSf4ddeK4TdcnnkYmX1tQ=="
+  },
+  {
+    "name": "@gracefullight/biome-plugin",
+    "version": "0.2.7",
+    "integrity": "sha512-Z2BaSdgf4FouUc4A0P+64bPBP/jlqiwL5mIfVzZZuoqqRPDODHZuE68jnqqds6tr5rUAVFIhnKdVOEjMYgGmFA=="
+  },
+  {
+    "name": "@gracefullight/biome-plugin",
+    "version": "0.2.8",
+    "integrity": "sha512-k9sTSFl3kPweueAXwj1bAmG9tTz1tqxRlMlNnrejcQs/d0cCxqt90gXkoMVHApyFRFOAo/KeIvjiCRU+Y/dUaQ=="
+  },
+  {
+    "name": "create-fullstack-starter",
+    "version": "0.2.7",
+    "integrity": "sha512-lTBapOTNDBjyL/NTS9a//zfyq0S+DF5ZO9eaXluRUQq3TefyPsKllz7pqxzVxtxAoPOrSFJ2RK2XnZCftwDdFA=="
+  },
+  {
+    "name": "create-fullstack-starter",
+    "version": "0.2.8",
+    "integrity": "sha512-G7ysNApdwqKy6Tvrzs9413+Nemvcve6J/9fbkljwGe/JtfEurTqffnjtJNU2hFwO0a+9ipSqsqeUPaVw00hFcQ=="
+  },
+  {
+    "name": "@gracefullight/markdown",
+    "version": "0.1.11",
+    "integrity": "sha512-a73v/nhS+BD+8Or7Ww2HcWy67rFCJN71Jc/XBfEzdKreDN2mePPnN6ciANaFYRbuBqtb0vlGvZe9QORlQTkYWQ=="
+  },
+  {
+    "name": "@gracefullight/markdown",
+    "version": "0.1.12",
+    "integrity": "sha512-Aps3SVMayujbWx74Z4LPC/DVhKULY50eFyK17ZQBTNumN/je10Q7B0Nwi4FZkv2pSKgRfxndJkN/XaLRXctyoA=="
+  },
+  {
+    "name": "@gracefullight/modelscope-image-mcp",
+    "version": "0.1.4",
+    "integrity": "sha512-xMqLO5WMjtwICfcigYqTMzXw+T+JgdUVwr/2cHyHp9nz1lHT02SMUNqerEZwXeA4QKhBqJyXm0N8r3HtjCitGA=="
+  },
+  {
+    "name": "@gracefullight/modelscope-image-mcp",
+    "version": "0.1.5",
+    "integrity": "sha512-Gh5dYXxzfsEHvLYsJTeIsfKfpeFuEykBE4HvkCLiwQtmj/QG9MBJZYTXKjeZNErBhmQ0YarcqYRej2LFlZScFw=="
+  },
+  {
+    "name": "@gracefullight/ng-daum-address",
+    "version": "1.1.0",
+    "integrity": "sha512-GUquXR0HdViV43CweHMXFl7/YhLGDcwznA9NcwXGwjylKPUoPrtE9aDaAdyUb9JWk9evjeNKegyxgD/SpBDeig=="
+  },
+  {
+    "name": "@gracefullight/ng-daum-address",
+    "version": "1.1.1",
+    "integrity": "sha512-4EmqoBNotg87nNhSrFWQnpgez9+pMG7rmNNrOQAbt1SUVlxFqJF6Z3KwETjiV7NkYP5xfBle13RvPnZUWQtvMA=="
+  },
+  {
+    "name": "@gracefullight/react-share",
+    "version": "0.1.8",
+    "integrity": "sha512-WtoO1HflRnj+LfBMVZOtYM0q/DKWjrDBsXrPZe+pDxU2xdDplK6m7Fw4RIzlwBuHHyD+O3z5a8qLPjxwbIZ/cA=="
+  },
+  {
+    "name": "@gracefullight/react-share",
+    "version": "0.1.9",
+    "integrity": "sha512-PVJXZAYxlqhUNKq21pwfBrXy1el8aNr+35DnUyJZc2S+3ZeWZAuDaVn+6N6PqsVO4GNqWssSQx9wcwDxFxMr0A=="
+  },
+  {
+    "name": "@gracefullight/saju",
+    "version": "2.0.0",
+    "integrity": "sha512-3u6OqANP799QqwfuHOHMSsXvBhGSZJlrdvt/7EqZ0bHTI7IOuScZ8fjfbxGH0Bcnfv+oV/Bw5zf2sMCbCNaTjQ=="
+  },
+  {
+    "name": "@gracefullight/saju",
+    "version": "2.0.1",
+    "integrity": "sha512-ItxaRunDvuw+agfN5ianvdG2hVU73WWPneMOnqb/C5rWgmo1cwK3fbtAUsh4+BpnGg4igrUTYKuZ0vWda7qwbg=="
+  },
+  {
+    "name": "@gracefullight/tems-trp-parser",
+    "version": "0.1.5",
+    "integrity": "sha512-wBpOnVl62ZXNgTvUyG+yxtwFtvBL3pPCl9cEq8bneDSwzv1rw6hKa5576ItzZ6VElVD7ICDu2V1B2ml5wJXknw=="
+  },
+  {
+    "name": "@gracefullight/tems-trp-parser",
+    "version": "0.1.6",
+    "integrity": "sha512-XVQI36Uq44aYbrfVbpVg63O1QxnqjW5mObQqIjR84IxHEhIora4voB5PaQl69Zmh5NxIPu2ic9LyXX35Thfh+Q=="
+  },
+  {
+    "name": "@gracefullight/validate-branch",
+    "version": "1.2.0",
+    "integrity": "sha512-xUzaZ8KylAOQi0eL7b5TMFbPKPay5PhGv5IA+RbPx9mSt9RnjuN+nTsRqqkEmbYhwV3pYHaUkURwZDN142np0A=="
+  },
+  {
+    "name": "@gracefullight/validate-branch",
+    "version": "1.2.1",
+    "integrity": "sha512-E8B4JxlipR6EZPyhDgCi2iWpLm96BxB1D9O76u1k2jJFZx1ZyAchlGvGuiNvyjq739XLUDP2Sp+LYUxFrVqShg=="
+  },
+  {
+    "name": "@gracefullight/json-adapter",
+    "version": "3.8.0",
+    "integrity": "sha512-zKojAqjqmpm2JS2QspRbL9ctuTJKzxE8jp5FmJ1e61w9dE5xGlQ8DC9sbJznH/dV8EsnG63itlinlrzPrjXbAQ=="
+  },
+  {
+    "name": "@gracefullight/json-adapter",
+    "version": "3.9.0",
+    "integrity": "sha512-WBUTxj1rMmNlOY5/3fyxZczQvd6kL+150bB2WotMgUjqsr2TYz16ZCYAvnaAZ8eptr+FdOtRg8mC/+oIeaE9Pw=="
+  }
+]
