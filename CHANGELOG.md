@@ -4,6 +4,8 @@
 
 - Require complete license labels in `--onlyAllow`. Use `--legacy` to reproduce substring decisions while migrating.
 - Check installed license files, compare snapshots, and export portable JSON reports.
+- Recognize standard font licenses, BSD clauses, MIT formatting variants and repeated MIT notices. Check full BSD and Apache texts for extra conditions.
+- Keep better detection of unchanged files out of snapshot changes while still reporting current issues.
 - Add a read-only GitHub Action and a reproducible comparison of 26 npm release pairs.
 - Preserve the original command name, inventory formats and callback API. Return policy errors to callers.
 - Replace the legacy installation reader with an offline scanner. Requires Node 20.17+ on 20.x or 22.9+.

@@ -106,6 +106,30 @@ test('snapshot ignores a version bump and notices file edits at the same version
     assert.match(update.stdout, /Declaration changed from MIT to ISC/);
 });
 
+test('a detector upgrade leaves identical evidence unchanged while current issues still fail review', t => {
+    const start = project(t, { license: 'UFL-1.0' },
+        fs.readFileSync(path.join(__dirname, 'fixtures/grants/Ubuntu-font-1.0.txt')));
+    const result = scan({ start, review: true, onlyAllow: 'Ubuntu-font-1.0' });
+    assert.equal(result.failed, false);
+    const [record] = result.report.packages;
+    assert.equal(record.declared, 'UFL-1.0');
+    assert.equal(record.license, 'Ubuntu-font-1.0');
+    assert.equal(scan({ start, onlyAllow: 'MIT' }).failed, true);
+    assert.equal(scan({ start, failOn: 'Ubuntu-font-1.0' }).failed, true);
+    const old = { ...record, license: 'MIT*', detected: null };
+    const file = path.join(start, 'baseline.json');
+    fs.writeFileSync(file, JSON.stringify({ schemaVersion: 1, packages: [old] }));
+    const upgraded = scan({ start, compare: file });
+    assert.deepEqual(upgraded.report.changes, []);
+    assert.equal(upgraded.failed, false);
+    const blocked = scan({ start, compare: file, onlyAllow: 'MIT' });
+    assert.deepEqual(blocked.report.changes, []);
+    assert.equal(blocked.failed, true);
+    assert.equal(compare([old], [{ ...record, declared: 'Ubuntu-font-1.0' }]).length, 1);
+    assert.equal(compare([old], [{ ...record, licenseHash: 'a'.repeat(64) }]).length, 1);
+    assert.equal(compare([{ ...old, licenseHash: null }], [{ ...record, licenseHash: null }]).length, 1);
+});
+
 test('a retained version cannot hide a change to another installed version', () => {
     const a = { name: 'pkg', version: '1', declared: 'MIT' };
     const b = { ...a, version: '2', declared: 'Apache-2.0' };

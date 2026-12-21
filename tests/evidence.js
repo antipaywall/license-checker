@@ -55,6 +55,62 @@ describe('package license evidence', () => {
         assert.equal(inspect(dir).detected, 'MIT');
     });
 
+    it('accepts indentation, headings and a missing final period without overlooking changed wording', t => {
+        const indented = mit.slice(0, -1).replace(/^/gm, '    ');
+        for (const text of [
+            indented,
+            mit.replace('MIT License', '# The MIT License (MIT)\n====================='),
+            mit.replace('MIT License', 'The MIT Licence.'),
+            mit.replace('permission notice shall', 'permission notice (including the next paragraph) shall'),
+            mit.replace('"AS IS"', '*AS IS*'),
+            mit.replace('MIT License\n\n', '').replace('contributors', 'contributors\nAll rights reserved.\n\nMIT License')
+        ]) {
+            const result = inspect(fixture(t, { license: 'MIT' }, { LICENSE: text }));
+            assert.equal(result.detected, 'MIT');
+            assert.deepEqual(result.issues, []);
+            assert.equal(result.licenseHash, hash(text));
+        }
+        for (const text of [
+            indented.replace('any person', 'approved users'),
+            mit.replace('permission notice shall', 'permission notice (including payment terms) shall'),
+            indented + '\n    Internal distribution only.',
+            indented.replace('contributors', 'contributors. Redistribution requires consent.'),
+            mit.replace('MIT License', 'ISC License')
+        ]) {
+            assert.ok(inspect(fixture(t, { license: 'MIT' }, { LICENSE: text })).issues.length);
+        }
+    });
+
+    it('verifies each bundled MIT grant including the last one and the text between grants', t => {
+        const next = mit.replace('Antipaywall contributors', 'Other contributors');
+        const joined = mit + '\n\n"""\nThis license applies to code originating from the https://github.com/example/lib repository:\n\n';
+        const check = text => inspect(fixture(t, { license: 'MIT' }, { LICENSE: text }));
+        assert.deepEqual(check(joined + next + '\n"""').issues, []);
+        assert.deepEqual(check(mit + '\n---\n' + next + '\n---\n' + mit).issues, []);
+        for (const text of [
+            joined + next.replace('any person', 'any student'),
+            joined + 'For academic purposes.\n' + next,
+            joined + next + '\nExcept for certain companies.',
+            joined + next.replace('copies or substantial portions', 'copies'),
+            joined + next.replace('Other contributors', 'Other contributors, excluding companies'),
+            joined + fs.readFileSync(path.join(__dirname, '..', 'LICENSE'), 'utf8'),
+            joined + custom
+        ]) {
+            const result = check(text);
+            assert.notEqual(result.detected, 'MIT');
+            assert.ok(result.issues.length);
+        }
+    });
+
+    it('keeps a missing notice clause out of MIT even when the rest of the grant matches', t => {
+        const shortened = mit.slice(mit.indexOf('Permission is')).replace(/The above copyright[\s\S]+?(?=THE SOFTWARE IS PROVIDED)/, '');
+        const check = license => inspect(fixture(t, { license }, { LICENSE: shortened }));
+        assert.ok(check('MIT').issues.length);
+        assert.equal(check('MIT-0').detected, 'MIT-0');
+        assert.deepEqual(check('MIT-0').issues, []);
+        assert.equal(check(null).detected, null);
+    });
+
     it('does not mistake a file pointer or a custom grant for MIT', t => {
         const declared = 'SEE LICENSE IN TERMS.txt';
         const dir = fixture(t, { license: declared }, { 'TERMS.txt': custom });

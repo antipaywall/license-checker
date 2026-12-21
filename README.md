@@ -48,7 +48,7 @@ A review writes the report even when it finds problems. Open it in the [Antipayw
 
 Review each finding before replacing the baseline. In CI, protect the baseline from unreviewed changes. A one-off review has no previous release to compare with.
 
-A version bump alone is quiet. A change to the declaration, identified license, file bytes or reported label counts, even at the same version. A changed copyright year can trigger a review. The comparison groups by name, checks retained versions first and reports uncertainty when several earlier versions could have been replaced. Added packages get the normal review. Additions and removals alone do not count as license changes.
+A version bump alone is quiet. A changed declaration or file triggers review even at the same version. If an updated checker identifies the same bytes differently and the declaration is unchanged, it reports any current issues without claiming the license changed. A changed copyright year can trigger a review. The comparison groups by name, checks retained versions first and reports uncertainty when several earlier versions could have been replaced. Added packages get the normal review. Additions and removals alone do not count as license changes.
 
 ### Bring your existing policy
 
@@ -98,7 +98,9 @@ The scanner reads local files. It never imports a scanned package or runs instal
 - The default inventory includes the named, versioned root and installed packages, including extraneous ones. `--production` and `--development` follow the respective root dependencies and their runtime dependencies. `--direct` stops after one level.
 - `--packages 'a@1.0.0;b@2.0.0'`, `--excludePackages`, `--excludePrivatePackages` and `--exclude 'MIT,ISC'` filter **before** policy checks. A filtered report only covers those packages. `--unknown` relabels guesses as `UNKNOWN`. `--onlyunknown` limits inventory to missing or guessed labels.
 - The scanner looks for root LICENSE, LICENCE and COPYING files and simple `SEE LICENSE IN` pointers. It inspects at most 16 candidates of at most 1 MiB each. A declaration alone can pass a policy when no file is present. Check for missing files with `licenseHash === null`.
-- Identification uses SPDX identifiers, normalized text fingerprints and heuristics for common terms. Ambiguous, modified or unsupported terms may need manual review. A finding can reflect a legitimate dual license. A clean result cannot establish legal compatibility.
+- For license text, the checker compares complete grants with [known texts and variants](lib/grants.js). It accepts common heading and attribution formats. For repeated MIT notices it checks every grant, up to 32 per file. A mixed license bundle, extra condition or unfamiliar wording can require review. A finding alone does not establish a violation.
+- For packages that declare `UFL-1.0`, a matching Ubuntu font license file gives the policy label `Ubuntu-font-1.0`. The raw declaration stays in the report. The checker keeps `MIT-0` separate from `MIT`, including a published no-attribution variant accepted only with an explicit `MIT-0` declaration.
+- A file containing a single SPDX identifier can identify a license without its full text. The checker cannot confirm what rights the author owns or establish legal compatibility.
 - The report has `schemaVersion: 1`, `packages` and `changes`. Each package includes name, version, label (`license`), declaration (`declared`), file result (`detected`), `issues` and `licenseHash`. For one file the hash is SHA-256 of its original bytes. For multiple files it hashes the JSON array of sorted filename and SHA-256 pairs. No local paths or full license bodies are included.
 - For a readiness check, set `OSR_LICENSE_REPORT` to the absolute report path before running Open Source Ready. Its checklist also verifies coverage against npm lockfile versions 2 and 3. Use an unfiltered report for that check.
 
